@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>QR 1 - Bilgi Sorusu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: #e5e7eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background-color: #020617;
+            padding: 30px;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #2563eb;
+            color: white;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            background-color: #052e16;
+            color: #bbf7d0;
+        }
+
+        .wrong {
+            background-color: #450a0a;
+            color: #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🔐 QR 1</h2>
+    <p><strong>Soru:</strong><br>
+        Karadeniz Teknik Üniversitesi bünyesinde faaliyet gösteren teknoloji geliştirme bölgesinin adı nedir?
+    </p>
+
+    <div class="option">
+        <input type="radio" name="answer" value="A"> A) Doğu Karadeniz Teknoparkı
+    </div>
+    <div class="option">
+        <input type="radio" name="answer" value="B"> B) KTÜ Teknoloji Vadisi
+    </div>
+    <div class="option">
+        <input type="radio" name="answer" value="C"> C) Karadeniz Ar-Ge Merkezi
+    </div>
+    <div class="option">
+        <input type="radio" name="answer" value="D"> D) Trabzon Teknokent
+    </div>
+
+    <button onclick="checkAnswer()">Cevabı Onayla</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    function checkAnswer() {
+        const answers = document.getElementsByName("answer");
+        let selected = null;
+
+        for (let a of answers) {
+            if (a.checked) {
+                selected = a.value;
+                break;
+            }
+        }
+
+        const resultBox = document.getElementById("result");
+        resultBox.style.display = "block";
+
+        if (selected === "B") {
+            resultBox.className = "result";
+            resultBox.innerHTML = `
+                <strong>🔓 Doğru!</strong><br><br>
+                Bilgi dijital değil, yazılıdır.<br>
+                Sessizlik kuraldır, araştırma esastır.<br><br>
+                🔑 Kod: <strong>T</strong>
+            `;
+        } else if (selected === null) {
+            resultBox.className = "result wrong";
+            resultBox.innerHTML = "Lütfen bir seçenek işaretle.";
+        } else {
+            resultBox.className = "result wrong";
+            resultBox.innerHTML = "❌ Yanlış cevap. Tekrar dene.";
+        }
+    }
+</script>
+
+</body>
+</html>
